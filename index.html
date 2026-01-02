@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Numerik - Gauss-Jordan & Runge-Kutta</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-calculator"></i> Kalkulator Metode Numerik</h1>
+      <p>Alat untuk menyelesaikan persamaan linear dengan metode Gauss-Jordan dan persamaan diferensial dengan metode Runge-Kutta Orde 4</p>
+    </header>
+
+    <main class="calculator-grid">
+      <!-- Kalkulator Gauss-Jordan -->
+      <section class="calculator-box">
+        <div class="box-header">
+          <div class="method-icon">
+            <i class="fas fa-th"></i>
+          </div>
+          <div class="method-info">
+            <h2>Metode Gauss-Jordan</h2>
+            <p>Menyelesaikan sistem persamaan linear dengan eliminasi Gauss-Jordan</p>
+          </div>
+        </div>
+        
+        <div class="box-content">
+          <div class="input-section">
+            <h3><i class="fas fa-keyboard"></i> Masukkan Matriks Augmented</h3>
+            <p class="input-description">Pisahkan elemen dengan spasi, gunakan baris baru untuk setiap baris matriks</p>
+            
+            <div class="matrix-input-container">
+              <textarea id="matrix" rows="5" class="matrix-input" placeholder="Contoh:
+2 1 5
+1 -1 1">2 1 5
+1 -1 1</textarea>
+              <div class="matrix-helper">
+                <p><i class="fas fa-info-circle"></i> Matriks contoh: 2x + y = 5 dan x - y = 1</p>
+                <div class="matrix-actions">
+                  <button id="clearMatrix" class="btn-secondary">
+                    <i class="fas fa-eraser"></i> Hapus
+                  </button>
+                  <button id="exampleMatrix" class="btn-secondary">
+                    <i class="fas fa-magic"></i> Contoh Lain
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <button id="calculateGJ" class="btn-primary">
+              <i class="fas fa-play"></i> Hitung dengan Gauss-Jordan
+            </button>
+          </div>
+          
+          <div class="result-section">
+            <h3><i class="fas fa-poll"></i> Hasil Perhitungan</h3>
+            <div class="result-container">
+              <pre id="gjResult" class="result-output">Hasil akan ditampilkan di sini...</pre>
+            </div>
+            <div class="solution-steps" id="gjSteps"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kalkulator Runge-Kutta -->
+      <section class="calculator-box">
+        <div class="box-header">
+          <div class="method-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="method-info">
+            <h2>Metode Runge-Kutta Orde 4</h2>
+            <p>Menyelesaikan persamaan diferensial biasa dengan metode RK4</p>
+          </div>
+        </div>
+        
+        <div class="box-content">
+          <div class="input-section">
+            <h3><i class="fas fa-sliders-h"></i> Parameter Persamaan</h3>
+            <p class="input-description">Masukkan fungsi dan kondisi awal untuk solusi persamaan diferensial</p>
+            
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="fx"><i class="fas fa-function"></i> Fungsi f(x,y)</label>
+                <input type="text" id="fx" value="x + y" placeholder="Contoh: x + y">
+                <span class="input-hint">dy/dx = f(x,y)</span>
+              </div>
+              
+              <div class="input-row">
+                <div class="input-group">
+                  <label for="x0"><i class="fas fa-play"></i> Nilai Awal x₀</label>
+                  <input type="number" id="x0" value="0" step="any">
+                </div>
+                <div class="input-group">
+                  <label for="y0"><i class="fas fa-play"></i> Nilai Awal y₀</label>
+                  <input type="number" id="y0" value="1" step="any">
+                </div>
+              </div>
+              
+              <div class="input-row">
+                <div class="input-group">
+                  <label for="h"><i class="fas fa-ruler"></i> Step Size (h)</label>
+                  <input type="number" id="h" value="0.1" step="0.01" min="0.001">
+                </div>
+                <div class="input-group">
+                  <label for="xn"><i class="fas fa-flag-checkered"></i> Nilai Akhir xₙ</label>
+                  <input type="number" id="xn" value="0.5" step="0.1">
+                </div>
+              </div>
+            </div>
+            
+            <div class="function-examples">
+              <p><strong>Contoh fungsi:</strong></p>
+              <div class="example-buttons">
+                <button class="func-example" data-func="x + y">x + y</button>
+                <button class="func-example" data-func="x - y">x - y</button>
+                <button class="func-example" data-func="x * y">x * y</button>
+                <button class="func-example" data-func="Math.sin(x) + y">sin(x) + y</button>
+              </div>
+            </div>
+            
+            <button id="calculateRK" class="btn-primary">
+              <i class="fas fa-rocket"></i> Hitung dengan Runge-Kutta
+            </button>
+          </div>
+          
+          <div class="result-section">
+            <h3><i class="fas fa-poll"></i> Hasil Perhitungan</h3>
+            <div class="result-container">
+              <div class="result-header">
+                <span>Iterasi</span>
+                <span>x</span>
+                <span>y</span>
+              </div>
+              <div id="rkResult" class="rk-result-output">
+                <div class="no-result">
+                  <i class="fas fa-hourglass-half"></i>
+                  <p>Hasil akan ditampilkan di sini...</p>
+                </div>
+              </div>
+            </div>
+            <div class="final-result" id="finalResult"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3><i class="fas fa-info-circle"></i> Tentang Metode</h3>
+          <p><strong>Gauss-Jordan:</strong> Metode eliminasi untuk menyelesaikan sistem persamaan linear dengan mengubah matriks menjadi bentuk eselon baris tereduksi.</p>
+          <p><strong>Runge-Kutta Orde 4:</strong> Metode numerik untuk menyelesaikan persamaan diferensial biasa dengan akurasi tinggi.</p>
+        </div>
+        <div class="footer-copyright">
+          <p>© 2023 Kalkulator Metode Numerik | Dibuat dengan <i class="fas fa-heart"></i> untuk pembelajaran</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
